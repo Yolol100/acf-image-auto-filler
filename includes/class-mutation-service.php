@@ -154,11 +154,11 @@ final class AIAF_Mutation_Service
 
             $featured_image_id = (!$is_term_target && $use_featured_image && !empty($attachment_ids) && AIAF_Content_ID::supports_featured_image($content_id)) ? (int) $attachment_ids[0] : 0;
             $result = $writer->process($acf_target_id, $fields, $attachment_ids, $overwrite, $execute, $post_field_keys, $post_mapping, $featured_image_id);
-            $combined['filled'] = array_merge($combined['filled'], $result['filled']);
-            $combined['skipped'] = array_merge($combined['skipped'], $result['skipped']);
+            array_push($combined['filled'], ...$result['filled']);
+            array_push($combined['skipped'], ...$result['skipped']);
             $combined['errors'] = array_values(array_unique(array_merge($combined['errors'], $result['errors'])));
             if (!empty($result['rollback']) && is_array($result['rollback'])) {
-                $rollback_items = array_merge($rollback_items, $result['rollback']);
+                array_push($rollback_items, ...$result['rollback']);
             }
         }
 
